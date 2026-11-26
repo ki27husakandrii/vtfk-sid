@@ -1,5 +1,7 @@
 use sha2::{Digest, Sha256};
 
+pub mod logscan;
+
 pub trait DataSource {
     fn fetch(&self) -> Result<String, String>;
 }
@@ -34,6 +36,9 @@ fn main() {
         Ok(key) => println!("Generated Key: {}", key),
         Err(e) => eprintln!("Error: {}", e),
     }
+
+    println!("\n--- Lab 05: Logscan Benchmark ---");
+    logscan::measure_comparison();
 }
 
 #[cfg(test)]
